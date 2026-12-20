@@ -1,8 +1,8 @@
-import braynAiImage from '../../braynai.png';
-import founderReachImage from '../../FounderReach.png';
-import mangalKamnaImage from '../../MangalKamna.png';
-import sdeasImage from '../../sdeass.png';
-import zogiraaImage from '../../zogiraa.png';
+import braynAiImage from '../../braynai.webp';
+import founderReachImage from '../../FounderReach.webp';
+import mangalKamnaImage from '../../MangalKamna.webp';
+import sdeasImage from '../../sdeass.webp';
+import zogiraaImage from '../../zogiraa.webp';
 
 // Project copy and links are based on the repositories and deployment records
 // reviewed for this portfolio. Keep descriptions factual as the work evolves.
@@ -11,6 +11,8 @@ export const projects = [
     number: '01',
     name: 'MangalKamna Hospital',
     type: 'HOSPITAL WEBSITE',
+    year: '2026',
+    credit: 'DEBAJYOTI CHATTERJEE',
     description: 'A hospital website with dedicated pages for departments, doctors, medical services, appointments, patient information, emergency services, news, testimonials, contact and gallery content, supported by an admin content area.',
     tags: ['NEXT.JS', 'TYPESCRIPT', 'APPWRITE', 'NODEMAILER'],
     link: 'https://mangalkamnahospital.com',
@@ -24,7 +26,7 @@ export const projects = [
     name: 'SDEAS Welfare Foundation',
     type: 'NONPROFIT WEBSITE',
     year: '2026',
-    credit: 'DEBYOTI',
+    credit: 'DEBAJYOTI CHATTERJEE',
     description: 'A public-facing Next.js website for a youth-focused foundation, bringing its programs, ongoing projects, articles, gallery, members, partnerships and contact routes into one place.',
     tags: ['NEXT.JS', 'REACT', 'APPWRITE', 'MOTION'],
     source: 'https://github.com/MyselfDebajyoti/ngo-website',
@@ -36,7 +38,7 @@ export const projects = [
     name: 'Zogiraa',
     type: 'MARKETPLACE EXPERIENCE',
     year: '2025',
-    credit: 'DEBYOTI',
+    credit: 'DEBAJYOTI CHATTERJEE',
     description: 'A Next.js marketplace experience that brings product categories, goods, deals, popular services and find-and-hire pathways into a single browsing experience.',
     tags: ['NEXT.JS', 'REACT', 'JAVASCRIPT', 'TAILWIND CSS'],
     link: 'https://zogiraa-project.vercel.app',
@@ -50,7 +52,7 @@ export const projects = [
     name: 'FounderReach',
     type: 'FOUNDER OUTREACH PLATFORM',
     year: '2026',
-    credit: 'KULDEEP',
+    credit: 'KULDEEP SINGH RAJPUT',
     description: 'A founder-discovery and outreach workspace with account profiles, resume review, saved founder and company records, editable email drafts and outreach tracking. Email delivery is intentionally restricted to a configured test inbox.',
     tags: ['REACT', 'TYPESCRIPT', 'JAVA 21', 'SPRING BOOT', 'POSTGRESQL'],
     link: 'https://founderreach-production.up.railway.app',
@@ -64,7 +66,7 @@ export const projects = [
     name: 'Brayn AI',
     type: 'AI SAAS PLATFORM',
     year: '2025',
-    credit: 'KULDEEP',
+    credit: 'KULDEEP SINGH RAJPUT',
     description: 'A full-stack AI workspace with Gemini article generation, ClipDrop background removal, markdown content editing, Cloudinary image hosting, authentication and Razorpay subscription flows.',
     tags: ['REACT', 'NODE.JS', 'EXPRESS', 'MONGODB', 'GEMINI API'],
     source: 'https://github.com/kuldeepbana200/BraynAi',

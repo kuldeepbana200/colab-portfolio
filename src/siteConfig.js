@@ -1,6 +1,6 @@
 // Studio identity and founder profiles.
 import kuldeepPortrait from '../kuldeep.jpeg';
-import debyotiPortrait from '../debjyoti.jpg';
+import debajyotiPortrait from '../debajyoti.jpg';
 
 export const siteConfig = {
   brand: 'FORM / STUDIO',
@@ -25,7 +25,7 @@ export const siteConfig = {
     },
     {
       name: 'Debajyoti Chatterjee',
-      image: debyotiPortrait,
+      image: debajyotiPortrait,
       role: 'Full-Stack Development & Engineering',
       bio: 'I enjoy building practical software systems, from web applications and responsive interfaces to backend services that make business operations simpler and more efficient.',
       experience: [

@@ -2,7 +2,7 @@
 
 A responsive React + Vite website for a small independent web design and development studio. The enquiry form uses Web3Forms for delivery.
 
-The visual direction is an original industrial-editorial studio identity: numbered navigation, a restrained grid system, light/dark themes, a motion-led geometric F mark, and project-led storytelling. The team section introduces the two founders, Kuldeep Singh Rajput and Debjyoti Chatterjee. It does not reuse RNR's personal branding, copy, project content or source components. Xilancer informed the business-oriented information architecture (studio, services, process and enquiries).
+The visual direction is an original industrial-editorial studio identity: numbered navigation, a restrained grid system, light/dark themes, a motion-led geometric F mark, and project-led storytelling. The team section introduces the two founders, Kuldeep Singh Rajput and Debajyoti Chatterjee. It does not reuse RNR's personal branding, copy, project content or source components. Xilancer informed the business-oriented information architecture (studio, services, process and enquiries).
 
 ## Run locally (Windows PowerShell)
 

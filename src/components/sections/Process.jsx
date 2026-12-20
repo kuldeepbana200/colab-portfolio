@@ -13,7 +13,7 @@ const faqs = [
   ['How does the project process work?', 'We start with a conversation, define the scope and deliverables, then build in reviewable stages before testing and handover.'],
   ['How are timelines and scope decided?', 'After understanding the goals, content, features and integrations, we propose a practical scope and timeline for agreement before work begins.'],
   ['Do you provide post-launch support?', 'Yes. Maintenance and follow-up support can be agreed as a separate, clearly scoped engagement.'],
-  ['How can a client get started?', 'Send a short project brief through the enquiry form. If delivery is not configured, the form will say so; you can also contact either founder on LinkedIn.'],
+  ['How can a client get started?', 'Send a short project brief through the enquiry form and we will follow up to discuss scope and next steps. You can also contact either founder on LinkedIn.'],
 ];
 
 function Process() {
