@@ -4,9 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#e9eae6" />
-    <meta name="description" content="FORM / STUDIO — a two-student independent digital studio building thoughtful websites and digital products." />
+    <script>
+      try {
+        const theme = localStorage.getItem('form-studio-theme');
+        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <meta name="description" content="FORM / STUDIO builds thoughtful websites and practical digital products for businesses, founders and teams." />
     <meta property="og:title" content="FORM / STUDIO — Digital work, made with intent" />
-    <meta property="og:description" content="Two students building thoughtful digital work for businesses, founders and people with good ideas." />
+    <meta property="og:description" content="Thoughtful websites and practical digital products for businesses, founders and teams." />
     <title>FORM / STUDIO — Digital work, made with intent</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

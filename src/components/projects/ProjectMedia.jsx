@@ -9,6 +9,7 @@ function ProjectMedia({ project, index }) {
         src={project.image}
         alt={project.imageAlt || `${project.name} website screenshot`}
         loading="lazy"
+        decoding="async"
         onError={() => setImageFailed(true)}
       />
     );

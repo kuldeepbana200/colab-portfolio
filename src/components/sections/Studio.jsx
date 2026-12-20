@@ -1,7 +1,16 @@
+import TypingHeading from '../common/TypingHeading';
 import SectionLabel from '../common/SectionLabel';
 
 function Studio() {
-  return <section className="studio-section page-wrap section-pad" id="studio"><SectionLabel index="01" title="THE STUDIO" note="THOUGHTFUL WORK. DIRECT COLLABORATION." /><div className="studio-layout"><div className="section-aside"><span>OUR POINT OF VIEW</span><span className="aside-rule"></span><span>01—04</span></div><div className="studio-copy" data-reveal><h2>Good digital work<br />starts with <em>understanding.</em></h2><div className="studio-copy-bottom"><p>We are a small, hands-on team bringing design and development together. We take time to understand the business behind the brief, then make the right digital experience for the people it needs to reach.</p><p className="secondary-copy">No oversized process. No unnecessary complexity. Just considered decisions, clear communication and careful execution from first conversation to launch.</p></div></div></div><div className="studio-principles"><div><span>01</span><strong>Understand<br />the brief.</strong><small>Start with the problem, not the template.</small></div><div><span>02</span><strong>Make every<br />detail count.</strong><small>Design should have a reason to exist.</small></div><div><span>03</span><strong>Build for<br />real use.</strong><small>Responsive, reliable and easy to maintain.</small></div></div></section>;
+  return (
+    <section className="studio-section page-wrap section-pad" id="studio" tabIndex="-1" data-scroll-section>
+      <SectionLabel index="02" title="ABOUT" note="THE PEOPLE BEHIND THE WORK" />
+      <div className="about-intro" data-reveal="fade">
+        <TypingHeading className="heading-reveal" data-reveal="headline">Two developers. Different strengths. One <em>shared vision.</em></TypingHeading>
+        <p>FORM / STUDIO brings together software engineering, product thinking and thoughtful design to create useful digital experiences. We're a small, hands-on team involved from the first idea to the final build.</p>
+      </div>
+    </section>
+  );
 }
 
 export default Studio;

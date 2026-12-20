@@ -11,11 +11,19 @@ import Contact from './components/sections/Contact';
 
 function App() {
   useEffect(() => {
-    const items = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window)) { items.forEach((item) => item.classList.add('is-visible')); return undefined; }
+    const items = document.querySelectorAll('[data-reveal], [data-scroll-section]');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return undefined;
+    }
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      entries.forEach((entry) => {
+        const element = entry.target;
+        element.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { rootMargin: '-40px 0px -40px 0px', threshold: 0.02 });
+
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);

@@ -1,22 +1,44 @@
-// Provisional studio configuration. Update the brand, contact email and LinkedIn URLs before launch.
+// Studio identity and founder profiles.
+import kuldeepPortrait from '../kuldeep.jpeg';
+import debyotiPortrait from '../debjyoti.jpg';
+
 export const siteConfig = {
   brand: 'FORM / STUDIO',
-  email: 'hello@yourdomain.com',
   location: 'India',
   team: [
     {
       name: 'Kuldeep Singh Rajput',
-      initials: 'KS',
-      role: 'STUDENT DEVELOPER',
-      bio: 'Builds full-stack products across React interfaces, Java and Spring Boot services, databases and AI integrations.',
+      image: kuldeepPortrait,
+      role: 'Software Engineering & Product Development',
+      bio: 'I work across software engineering and product development, building practical applications with a focus on backend systems, full-stack development and AI integrations.',
+      experience: [
+        ['BNY Mellon', 'Software Development Engineer Intern'],
+        ['Matiks', 'Product & Growth Strategy Intern'],
+      ],
+      expertise: [
+        { group: 'Backend', skills: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate / JPA', 'REST APIs', 'Node.js', 'AI / LLM Integration', 'Transactional Outbox'] },
+        { group: 'Frontend', skills: ['React', 'TypeScript'] },
+        { group: 'Databases & Tools', skills: ['PostgreSQL', 'MongoDB', 'Docker'] },
+      ],
       linkedin: 'https://www.linkedin.com/in/kuldeep-singh-rajput2004/',
+      github: 'https://github.com/kuldeepbana200',
     },
     {
-      name: 'Debjyoti Chatterjee',
-      initials: 'DC',
-      role: 'STUDENT DEVELOPER',
-      bio: 'Works across Next.js websites, marketplace experiences, nonprofit platforms and data-driven tools.',
+      name: 'Debajyoti Chatterjee',
+      image: debyotiPortrait,
+      role: 'Full-Stack Development & Engineering',
+      bio: 'I enjoy building practical software systems, from web applications and responsive interfaces to backend services that make business operations simpler and more efficient.',
+      experience: [
+        ['ILNB Finserv', 'Software & Business Development Intern, May - July 2025'],
+      ],
+      expertise: [
+        { group: 'Backend', skills: ['Node.js', 'Express.js', 'Django', 'Python'] },
+        { group: 'Frontend', skills: ['Next.js', 'React.js', 'TypeScript', 'JavaScript'] },
+        { group: 'Platforms & Tools', skills: ['PostgreSQL', 'Appwrite', 'Tailwind CSS', 'Motion', 'CMS Admin Panel'] },
+        { group: 'Product & Delivery', skills: ['SEO Optimization', 'Stakeholder Management'] },
+      ],
       linkedin: 'https://www.linkedin.com/in/debajyoti-chatterjee-96ba0623b/',
+      github: 'https://github.com/MyselfDebajyoti',
     },
   ],
 };

@@ -7,8 +7,7 @@ const Moon = () => <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('top');
-  const navigationLockRef = useRef(false);
-  const navigationTimerRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('form-studio-theme') || 'light'; }
     catch { return 'light'; }
@@ -20,16 +19,20 @@ function Header() {
   }, [theme]);
 
   useEffect(() => {
-    const closeOnEscape = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
-    const sections = ['top', 'studio', 'work', 'process', 'contact'];
+    const sections = ['top', 'studio', 'work', 'services', 'process', 'contact'];
     const updateActiveSection = () => {
-      if (navigationLockRef.current) return;
-      const marker = window.scrollY + 150;
+      const marker = window.scrollY + (document.querySelector('.site-header')?.offsetHeight || 0) + 40;
       let current = 'top';
       sections.forEach((id) => {
         const section = document.getElementById(id);
@@ -42,24 +45,20 @@ function Header() {
     window.addEventListener('scroll', updateActiveSection, { passive: true });
     window.addEventListener('resize', updateActiveSection);
     return () => {
-      if (navigationTimerRef.current) window.clearTimeout(navigationTimerRef.current);
       window.removeEventListener('scroll', updateActiveSection);
       window.removeEventListener('resize', updateActiveSection);
     };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const handleNavigation = (event, href) => {
-    event.preventDefault();
-    const id = href.slice(1);
-    setActiveSection(id);
+  const handleNavigation = (href) => {
+    if (menuOpen) {
+      const target = document.getElementById(href.slice(1));
+      window.requestAnimationFrame(() => target?.focus({ preventScroll: true }));
+    }
     closeMenu();
-    navigationLockRef.current = true;
-    if (navigationTimerRef.current) window.clearTimeout(navigationTimerRef.current);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    navigationTimerRef.current = window.setTimeout(() => { navigationLockRef.current = false; }, 1100);
   };
-  const links = [['01', 'Home', '#top'], ['02', 'About', '#studio'], ['03', 'Work', '#work'], ['04', 'Process', '#process'], ['05', 'Contact', '#contact']];
+  const links = [['01', 'Home', '#top'], ['02', 'About', '#studio'], ['03', 'Work', '#work'], ['04', 'Services', '#services'], ['05', 'Process', '#process'], ['06', 'Contact', '#contact']];
 
   return (
     <header className="site-header flex items-center">
@@ -67,15 +66,15 @@ function Header() {
         <span className="brand-mark"><i></i><i></i><i></i><i></i></span>
         <span className="brand-name">{siteConfig.brand}<small>INDEPENDENT DIGITAL STUDIO</small></span>
       </a>
-      <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
-        {links.map(([number, label, href]) => <a href={href} key={href} onClick={(event) => handleNavigation(event, href)} className={activeSection === href.slice(1) ? 'active' : ''} aria-current={activeSection === href.slice(1) ? 'page' : undefined}><span>{number}</span>{label}</a>)}
+      <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} id="main-navigation" aria-label="Main navigation">
+        {links.map(([number, label, href]) => <a href={href} key={href} onClick={() => handleNavigation(href)} className={activeSection === href.slice(1) ? 'active' : ''} aria-current={activeSection === href.slice(1) ? 'location' : undefined}><span>{number}</span>{label}</a>)}
       </nav>
       <div className="header-tools">
         <div className="theme-switch" role="group" aria-label="Color theme">
           <button type="button" onClick={() => setTheme('light')} className={theme === 'light' ? 'active' : ''} aria-label="Use light theme" aria-pressed={theme === 'light'}><Sun /></button>
           <button type="button" onClick={() => setTheme('dark')} className={theme === 'dark' ? 'active' : ''} aria-label="Use dark theme" aria-pressed={theme === 'dark'}><Moon /></button>
         </div>
-        <button className={`menu-button ${menuOpen ? 'active' : ''}`} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}><span></span><span></span></button>
+        <button ref={menuButtonRef} className={`menu-button ${menuOpen ? 'active' : ''}`} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><span></span><span></span></button>
       </div>
     </header>
   );

@@ -1,23 +1,26 @@
 import Arrow from "../common/Arrow";
+import TypingHeading from "../common/TypingHeading";
 import SectionLabel from "../common/SectionLabel";
 import ProjectCard from "../projects/ProjectCard";
 import { projects } from "../../data/projects";
 
 function Work() {
   const visibleProjects = projects.filter((project) => !project.placeholder);
+  const featuredProject = visibleProjects.find((project) => project.name === 'MangalKamna Hospital') || visibleProjects[0];
+  const remainingProjects = visibleProjects.filter((project) => project !== featuredProject);
   return (
-    <section className="work-section page-wrap section-pad" id="work">
+    <section className="work-section page-wrap section-pad" id="work" tabIndex="-1" data-scroll-section>
       <SectionLabel
         index="03"
         title="SELECTED WORK"
         note="A FEW THINGS WE HAVE MADE."
       />
-      <div className="work-heading" data-reveal>
-        <h2>
+      <div className="work-heading">
+        <TypingHeading className="heading-reveal" data-reveal="headline">
           Proof lives in
           <br />
           <em>the work.</em>
-        </h2>
+        </TypingHeading>
         <div>
           <p>
             Different businesses. Different challenges. One shared approach:
@@ -30,12 +33,25 @@ function Work() {
       </div>
       {visibleProjects.length ? (
         <div className="project-list">
-          {visibleProjects.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.number} />
-          ))}
+          {featuredProject && (
+            <div className="featured-project">
+              <ProjectCard project={featuredProject} index={projects.indexOf(featuredProject)} featured />
+            </div>
+          )}
+          {remainingProjects.length > 0 && (
+            <div className="project-grid">
+              {remainingProjects.map((project) => (
+                <ProjectCard
+                  project={project}
+                  index={projects.indexOf(project)}
+                  key={project.number}
+                />
+              ))}
+            </div>
+          )}
         </div>
       ) : (
-        <div className="work-empty" data-reveal>
+        <div className="work-empty">
           <div className="empty-topline">
             <span>PORTFOLIO / IN PROGRESS</span>
             <span>SELECTED CASE STUDIES</span>
@@ -43,7 +59,7 @@ function Work() {
           <div className="empty-grid">
             <div className="empty-number">01—</div>
             <div className="empty-copy">
-              <h3>
+              <h3 data-reveal="fade">
                 The work should
                 <br />
                 <em>speak for itself.</em>

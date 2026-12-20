@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Arrow from "../common/Arrow";
+import TypingHeading from "../common/TypingHeading";
 
 function HeroPlate() {
   const plateRef = useRef(null);
@@ -53,7 +54,7 @@ function HeroPlate() {
   }, []);
 
   return (
-    <div className="hero-plate" data-reveal ref={plateRef}>
+    <div className="hero-plate" ref={plateRef}>
       <div className="plate-topline">
         <span>FS / DIGITAL PRACTICE</span>
         <span>FIG. 001 — 2026</span>
@@ -124,30 +125,23 @@ function HeroPlate() {
 
 function Hero() {
   return (
-    <section className="hero page-wrap" id="top">
+    <section className="hero page-wrap" id="top" tabIndex="-1" data-scroll-section>
       <div className="hero-title-row">
         <p className="eyebrow">
-          <span className="status-dot"></span> TWO STUDENTS. ONE SHARED
-          CURIOSITY.
+          <span className="status-dot"></span> INDEPENDENT DIGITAL STUDIO
         </p>
-        <span className="hero-edition">
-          EST. 2026&nbsp; / &nbsp;INDEPENDENT PRACTICE
-        </span>
+        <span className="hero-edition">01 / HOME</span>
       </div>
-      <h1>
+      <TypingHeading as="h1" data-reveal="headline">
         We make digital
         <br />
         <span>
           work <em>work harder.</em>
         </span>
-      </h1>
+      </TypingHeading>
       <div className="hero-lower">
         <div className="hero-summary">
-          <p>
-            We are two students who build because we genuinely love making
-            things. We bring that curiosity to useful websites and digital
-            products for people building something of their own.
-          </p>
+          <p>We build thoughtful websites and practical digital products for businesses, founders and teams turning ideas into useful digital experiences.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">
               Tell us about your project <Arrow diagonal />
