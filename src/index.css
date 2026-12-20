@@ -1,0 +1,3 @@
+/* Tailwind utilities are available without preflight; the existing stylesheet remains the visual source of truth. */
+@import './styles.css';
+@tailwind utilities;
